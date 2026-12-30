@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Escuadras Perfectas</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-border: #334155;
+    --accent: #f59e0b;
+    --accent-dark: #d97706;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --ok: #10b981;
+    --warn: #ef4444;
+  }
+  * {
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+  }
+  .app-container {
+    width: 100%;
+    max-width: 480px;
+    padding: 16px;
+    padding-bottom: 36px;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--card-border);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo {
+    width: 42px;
+    height: 42px;
+    background: var(--accent);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0f172a;
+    font-weight: 900;
+    font-size: 22px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+  }
+  .subtitle {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .presets {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .preset-btn {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    color: var(--text);
+    padding: 9px 6px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .preset-btn:active {
+    background: var(--accent);
+    color: #0f172a;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  input[type="number"] {
+    width: 100%;
+    background: #0f172a;
+    border: 2px solid var(--card-border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 22px;
+    font-weight: 800;
+    padding: 12px;
+    outline: none;
+  }
+  input[type="number"]:focus {
+    border-color: var(--accent);
+  }
+  .result-box {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 2px solid var(--accent);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .result-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .result-value {
+    font-size: 40px;
+    font-weight: 900;
+    color: #ffffff;
+    margin: 4px 0;
+  }
+  .result-sub {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .diagram-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 6px 0;
+  }
+  svg {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+  }
+  .check-title {
+    font-size: 14px;
+    font-weight: 800;
+    margin: 0 0 8px 0;
+    color: var(--text);
+  }
+  .status-banner {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    text-align: center;
+    display: none;
+  }
+  .status-ok {
+    display: block;
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid var(--ok);
+    color: #34d399;
+  }
+  .status-warn {
+    display: block;
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid var(--warn);
+    color: #f87171;
+  }
+  .share-btn {
+    width: 100%;
+    background: var(--accent);
+    color: #0f172a;
+    border: none;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+  .share-btn:active {
+    background: var(--accent-dark);
+  }
+  footer {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<div class="app-container">
+  <header>
+    <div class="brand">
+      <div class="logo">📐</div>
+      <div>
+        <h1>Escuadras Perfectas</h1>
+        <p class="subtitle">Cálculo de diagonal para obra</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="presets">
+    <button class="preset-btn" onclick="setPreset(3, 4)">3 - 4 - 5</button>
+    <button class="preset-btn" onclick="setPreset(6, 8)">6 - 8 - 10</button>
+    <button class="preset-btn" onclick="setPreset(7.5, 5.5)">7.5 × 5.5</button>
+    <button class="preset-btn" onclick="clearAll()">Limpiar</button>
+  </div>
+
+  <div class="card">
+    <div class="input-row">
+      <div>
+        <label for="largo">Largo (m)</label>
+        <input type="number" id="largo" step="0.01" min="0" value="7.5" oninput="calcular()">
+      </div>
+      <div>
+        <label for="ancho">Ancho (m)</label>
+        <input type="number" id="ancho" step="0.01" min="0" value="5.5" oninput="calcular()">
+      </div>
+    </div>
+  </div>
+
+  <div class="result-box">
+    <div class="result-label">Diagonal Exacta (90°)</div>
+    <div class="result-value" id="diagExacta">9.30 m</div>
+    <div class="result-sub" id="diagDetalle">9 m con 30.1 cm (930.1 cm)</div>
+  </div>
+
+  <div class="card diagram-box">
+    <svg viewBox="0 0 320 190">
+      <rect x="40" y="25" width="230" height="130" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="5,5" />
+      <polygon points="40,155 270,155 40,25" fill="rgba(245, 158, 11, 0.14)" stroke="#f59e0b" stroke-width="3" />
+      <polyline points="40,137 58,137 58,155" fill="none" stroke="#10b981" stroke-width="2.5" />
+      <text x="155" y="177" fill="#f8fafc" font-size="13" font-weight="bold" text-anchor="middle" id="svgLargo">Largo: 7.50 m</text>
+      <text x="28" y="92" fill="#f8fafc" font-size="13" font-weight="bold" text-anchor="middle" transform="rotate(-90 28,92)" id="svgAncho">Ancho: 5.50 m</text>
+      <text x="168" y="80" fill="#f59e0b" font-size="14" font-weight="bold" text-anchor="middle" transform="rotate(29.5 168,80)" id="svgDiag">Diag: 9.30 m</text>
+    </svg>
+  </div>
+
+  <div class="card">
+    <div class="check-title">📏 Verificador de Cinta Métrica (Opcional)</div>
+    <label for="medidaReal">¿Cuánto te mide la diagonal ahora en la obra? (m)</label>
+    <input type="number" id="medidaReal" step="0.01" min="0" placeholder="Ej: 9.34" oninput="calcular()">
+    <div id="statusBanner" class="status-banner"></div>
+  </div>
+
+  <button class="share-btn" onclick="copiarResultado()">📋 Copiar medidas para WhatsApp</button>
+
+  <footer>Creada por Héctor Gómez • Herramienta de Obra</footer>
+</div>
+
+<script>
+function setPreset(l, a) {
+  document.getElementById('largo').value = l;
+  document.getElementById('ancho').value = a;
+  document.getElementById('medidaReal').value = '';
+  calcular();
+}
+
+function clearAll() {
+  document.getElementById('largo').value = '';
+  document.getElementById('ancho').value = '';
+  document.getElementById('medidaReal').value = '';
+  calcular();
+}
+
+function calcular() {
+  const largo = parseFloat(document.getElementById('largo').value) || 0;
+  const ancho = parseFloat(document.getElementById('ancho').value) || 0;
+  const real = parseFloat(document.getElementById('medidaReal').value);
+
+  const diag = Math.sqrt(largo * largo + ancho * ancho);
+  const metrosEnteros = Math.floor(diag);
+  const cmRestantes = ((diag - metrosEnteros) * 100).toFixed(1);
+  const totalCm = (diag * 100).toFixed(1);
+
+  document.getElementById('diagExacta').textContent = diag.toFixed(2) + ' m';
+  document.getElementById('diagDetalle').textContent =
+    metrosEnteros + ' m con ' + cmRestantes + ' cm (' + totalCm + ' cm)';
+
+  document.getElementById('svgLargo').textContent = 'Largo: ' + largo.toFixed(2) + ' m';
+  document.getElementById('svgAncho').textContent = 'Ancho: ' + ancho.toFixed(2) + ' m';
+  document.getElementById('svgDiag').textContent = 'Diag: ' + diag.toFixed(2) + ' m';
+
+  const banner = document.getElementById('statusBanner');
+  if (!isNaN(real) && real > 0 && diag > 0) {
+    const diffCm = (real - diag) * 100;
+    if (Math.abs(diffCm) < 0.3) {
+      banner.className = 'status-banner status-ok';
+      banner.textContent = '✅ ¡ESCUADRA PERFECTA! Está clavada a 90°.';
+    } else if (diffCm > 0) {
+      banner.className = 'status-banner status-warn';
+      banner.textContent = '⚠️ Diagonal larga: tenés que CERRAR ' + Math.abs(diffCm).toFixed(1) + ' cm la esquina.';
+    } else {
+      banner.className = 'status-banner status-warn';
+      banner.textContent = '⚠️ Diagonal corta: tenés que ABRIR ' + Math.abs(diffCm).toFixed(1) + ' cm la esquina.';
+    }
+  } else {
+    banner.className = 'status-banner';
+    banner.textContent = '';
+  }
+}
+
+function copiarResultado() {
+  const largo = parseFloat(document.getElementById('largo').value) || 0;
+  const ancho = parseFloat(document.getElementById('ancho').value) || 0;
+  const diag = Math.sqrt(largo * largo + ancho * ancho).toFixed(2);
+  const texto = `📐 *Escuadras Perfectas*
+• Largo: ${largo} m
+• Ancho: ${ancho} m
+• Diagonal exacta (90°): *${diag} m*`;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(texto).then(() => {
+      alert('¡Medidas copiadas! Ya podés pegarlas en WhatsApp.');
+    });
+  } else {
+    alert(texto);
+  }
+}
+
+calcular();
+</script>
+</body>
+</html>
